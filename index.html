@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   <a class="logo" href="#haut" aria-label="Vainqueur IA, accueil">
     <img src="img/logo-reseau-vainqueur.webp" alt="" width="40" height="40">
     <span>VAINQUEUR <b>IA</b></span></a>
-  <nav class="liens" aria-label="Sections"><a href="#offres">Nos solutions</a><a href="#pro">Vainqueur IA Pro</a><a href="#etapes">Comment ça marche</a><a href="#questions">Questions</a></nav>
+  <nav class="liens" aria-label="Sections"><a href="#offres">Nos solutions</a><a href="#capacites">Vainqueur IA Pro</a><a href="#etapes">Comment ça marche</a><a href="#questions">Questions</a></nav>
   <a class="btn or js-wa" href="https://wa.me/2250758408388"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span>WhatsApp</span></a>
 </div></header>
 
@@ -141,7 +141,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <span class="date">🚀 Disponible dès le 1er janvier 2027</span>
     <h2 style="margin-top:16px">Réserve ta place pour Vainqueur IA Pro</h2>
     <p class="intro">Inscris-toi sur la liste d'attente : les premiers inscrits seront les premiers servis et recevront leur accès dès l'ouverture.</p>
-    <ul><li>Inscription gratuite sur la liste, sans engagement</li><li>Tu es prévenu sur WhatsApp dès l'ouverture</li><li>Accès à l'agent : 25 000 FCFA à l'inscription</li></ul>
+    <ul><li>Inscription gratuite sur la liste, sans engagement</li><li>Tu es prévenu sur WhatsApp dès l'ouverture</li><li>Accès à l'agent : 25 000 FCFA à l'inscription, puis 15 000 FCFA par mois</li></ul>
   </div>
   <form id="form-attente" novalidate>
     <label>Prénom et nom<input id="fa-nom" autocomplete="name" required placeholder="Ex. Awa Koné"></label>
@@ -170,12 +170,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .garde svg{width:28px;height:28px;flex:none}
 @media(max-width:900px){.journee{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.journee{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.capas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.capa{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.capa .ent{display:flex;align-items:center;gap:12px;margin-bottom:6px}.capa .ent span{font-size:28px}
+.capa h3{font-size:24px;font-weight:800}.capa .sous{color:var(--or2);font-weight:600;margin:0 0 16px}
+.outils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.outil{padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.outil b{display:block;color:var(--ink);font-size:15.5px}.outil small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:3px}
+@media(max-width:900px){.capas{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.outils{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="capacites" style="padding-top:20px"><div class="w">
+  <h2>Ce que Vainqueur IA Pro fait pour toi</h2>
+  <p class="intro">Deux moteurs dans un seul outil : un espace pour vendre et suivre tes clients, et un studio pour créer tes contenus. Tout est en français, sous la marque Vainqueur IA.</p>
+  <div class="capas">
+    <div class="capa"><div class="ent"><span>💬</span><h3>Vendre et suivre</h3></div><p class="sous">Tes clients, tes messages et tes relances au même endroit</p>
+      <div class="outils" id="outils-vendre"></div></div>
+    <div class="capa"><div class="ent"><span>🎬</span><h3>Créer tes contenus</h3></div><p class="sous">Vidéos, visuels et voix prêts à publier</p>
+      <div class="outils" id="outils-creer"></div></div>
+  </div>
+</div></section>
+
 <section class="sec pro-sec" id="pro"><div class="w">
   <h2>Une journée avec l'agent Vainqueur IA Pro</h2>
-  <p class="intro">Un agent autonome qui prépare, répond et relance pour toi, pendant que tu te concentres sur tes rendez-vous et ton équipe. Exemple de journée type.</p>
+  <p class="intro">Un agent qui crée, prépare tes réponses et relance pour toi, pendant que tu te concentres sur tes rendez-vous et ton équipe. Exemple de journée type.</p>
   <div class="journee" id="journee"></div>
   <div class="garde"><svg viewBox="0 0 24 24" fill="none" stroke="#f0d27a" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-    <div><b>Tu gardes la main.</b> Rien n'est publié ni envoyé en ton nom sans ta validation, et l'agent respecte les règles de ton activité : pas de promesse de revenus, pas d'allégation de santé.</div></div>
+    <div><b>Tu gardes la main.</b> Tu valides les réponses préparées par l'IA, et c'est toi qui choisis tes relances et tes publications programmées, et l'agent respecte les règles de ton activité : pas de promesse de revenus, pas d'allégation de santé.</div></div>
 </div></section>
 
 <style>
@@ -240,12 +261,13 @@ const offres = [
     'Pensé pour tous, même si tu n\'es pas à l\'aise avec l\'informatique'],
     bouton: 'Recevoir mon accès', texte: 'Bonjour, je souhaite recevoir mon accès à Vainqueur IA — Premiers pas.', prix: '5 000', unite: 'FCFA', note: 'par mois' },
   { cls: 'pro', badge: 'Agent autonome · disponible dès le 1er janvier 2027', titre: 'Vainqueur IA Pro', pour: 'Ton agent qui vend et publie avec toi', points: [
-    'Prospecte et répond à tes contacts sur WhatsApp, même quand tu es occupé',
-    'Prépare et programme tes publications Facebook, Instagram et TikTok',
-    'Relance tes clients au bon moment et note chaque échange',
-    'T\'envoie chaque jour ton point : contacts, ventes, rythme à tenir',
-    'Rien ne part sans ta validation'],
-    bouton: 'Rejoindre la liste d\'attente', lien: '#attente', prix: '25 000', unite: 'FCFA', note: 'à l\'inscription' }
+    'Une seule boîte pour WhatsApp, Instagram et Facebook : l\'IA prépare tes réponses',
+    'Tes contacts classés et suivis, avec relances automatiques après un message ou un achat',
+    'Diffusions WhatsApp à toute une liste, avec des modèles validés par Meta',
+    'Tes publications programmées sur jusqu\'à 8 réseaux sociaux',
+    'Un studio de création : vidéos, affiches, avatar parlant et voix off',
+    'L\'IA apprend tes offres et ta FAQ pour répondre juste, et tu valides ses réponses'],
+    bouton: 'Rejoindre la liste d\'attente', lien: '#attente', prix: '25 000', unite: 'FCFA', note: 'à l\'inscription, puis 15 000 FCFA par mois' }
 ];
 document.getElementById('cartes').innerHTML = offres.map(o => `<article class="offre ${o.cls}">
   <span class="badge">${o.badge}</span><h3>${o.titre}</h3><div class="pour">${o.pour}</div>
@@ -253,11 +275,35 @@ document.getElementById('cartes').innerHTML = offres.map(o => `<article class="o
   <div class="bas-carte"><a class="btn ${o.cls ? 'or' : 'ligne'}" href="${o.lien || msg(o.texte)}">${o.bouton}</a>
   <div class="prix"><b>${o.prix}<small>${o.unite}</small></b><span>${o.note}</span></div></div></article>`).join('');
 
+const outilsVendre = [
+  ['Boîte unique', 'WhatsApp, Instagram et Facebook réunis ; l\'IA prépare les réponses.'],
+  ['Contacts', 'Fiches clients, étiquettes et suivi de chaque échange.'],
+  ['Diffusions WhatsApp', 'Un message à toute une liste, avec des modèles validés par Meta.'],
+  ['Relances automatiques', 'Des parcours qui partent après un message ou un achat.'],
+  ['Publication', 'Programme et publie sur jusqu\'à 8 réseaux sociaux.'],
+  ['Tableau de bord', 'Tes ventes et tes conversations sur une page.'],
+  ['Base de connaissances', 'Tes offres et ta FAQ, pour que l\'IA réponde juste.'],
+  ['Équipe', 'Invite tes collaborateurs dans ton espace.']
+];
+const outilsCreer = [
+  ['Vidéos', 'Vidéo produit, storytelling, motion design, collage et clip musical.'],
+  ['Avatar parlant', 'Un présentateur qui dit ton texte, ou ton jumeau IA.'],
+  ['Images', 'Visuels, shooting produit et retouche de photos en lot.'],
+  ['Affiches et documents', 'Flyers, visuels et supports marketing prêts à imprimer.'],
+  ['Voix off', 'Des voix naturelles pour tes vidéos, et même ta propre voix clonée.'],
+  ['Musique', 'Des musiques et des histoires audio pour tes contenus.'],
+  ['Cloner une vidéo', 'Reprends le style d\'une vidéo qui marche, avec ton message.'],
+  ['Médiathèque et projets', 'Toutes tes créations rangées par projet.']
+];
+const outil = o => `<div class="outil"><b>${o[0]}</b><small>${o[1]}</small></div>`;
+document.getElementById('outils-vendre').innerHTML = outilsVendre.map(outil).join('');
+document.getElementById('outils-creer').innerHTML = outilsCreer.map(outil).join('');
+
 const journee = [
-  ['7 h', 'Tes publications sont prêtes', 'Un post, une affiche et un statut du jour, à valider d\'un geste.'],
-  ['9 h', 'Les messages reçoivent une réponse', 'L\'agent répond aux questions courantes et te passe la main quand il le faut.'],
-  ['14 h', 'Les prospects sont relancés', 'Les personnes intéressées reçoivent un message personnel au bon moment.'],
-  ['19 h', 'Ton point du soir', 'Contacts du jour, ventes, et ce qu\'il reste à faire pour tenir ton objectif.']
+  ['7 h', 'Tes publications partent', 'La vidéo et l\'affiche du jour, créées dans le studio, sont publiées à l\'heure prévue sur tes réseaux.'],
+  ['9 h', 'Tes messages sont prêts', 'WhatsApp, Instagram et Facebook arrivent dans une seule boîte. L\'IA prépare les réponses à partir de tes offres : tu valides.'],
+  ['14 h', 'Tes prospects sont relancés', 'Les relances automatiques partent après un message ou un achat, et chaque contact est suivi dans sa fiche.'],
+  ['19 h', 'Ton tableau de bord', 'Tes ventes et tes conversations du jour sur une seule page, pour savoir où tu en es.']
 ];
 document.getElementById('journee').innerHTML = journee.map(j => `<div class="moment"><div class="h">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></div>`).join('');
 
@@ -269,7 +315,7 @@ const etapes = [
 document.getElementById('liste-etapes').innerHTML = etapes.map((e, i) => `<div class="etape"><div class="n">${i + 1}</div><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('');
 
 const faq = [
-  ['Combien ça coûte ?', 'Premiers pas : 5 000 FCFA par mois. Vainqueur IA Pro : 25 000 FCFA à l\'inscription. Écris-nous sur WhatsApp pour savoir comment régler.'],
+  ['Combien ça coûte ?', 'Premiers pas : 5 000 FCFA par mois. Vainqueur IA Pro : 25 000 FCFA à l\'inscription, puis 15 000 FCFA par mois. Écris-nous sur WhatsApp pour savoir comment régler.'],
   ['Faut-il être à l\'aise avec l\'informatique ?', 'Non. Premiers pas a été conçu pour être simple : de gros boutons, des textes clairs, et tu peux même dicter ta demande.'],
   ['Dans quels pays puis-je l\'utiliser ?', 'En Côte d\'Ivoire, en RD Congo (Kinshasa) et au Congo (Pointe-Noire), avec d\'autres pays d\'Afrique francophone à venir.'],
   ['Quand Vainqueur IA Pro sera-t-il disponible ?', 'À partir du 1er janvier 2027. Inscris-toi dès maintenant sur la liste d\'attente pour faire partie des premiers servis.'],
