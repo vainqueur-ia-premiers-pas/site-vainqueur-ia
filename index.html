@@ -104,6 +104,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .offre li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:#dde3d8}
 .offre li svg{width:22px;height:22px;margin-top:1px}
 .offre .btn{margin-top:auto;align-self:flex-start}
+.offre .bas-carte{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 22px}
+.offre .bas-carte .btn{margin-top:0}
+.prix{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
+.prix b{font:800 clamp(30px,3.4vw,40px) Urbanist,sans-serif;color:var(--ink);white-space:nowrap}.prix b small{font-size:.5em;color:var(--or2);margin-left:4px}
+.prix span{font-size:14px;color:var(--mute);margin-top:4px}
+.pro .prix b{color:var(--or2)}
+@media(max-width:520px){.prix{align-items:flex-start}}
+.attente{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:34px;align-items:start;padding:34px;border-radius:26px;border:1px solid rgba(217,180,74,.55);background:linear-gradient(160deg,#123f2b,#0a2f20 60%,#0b3424);box-shadow:0 20px 60px rgba(217,180,74,.10)}
+.attente h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}.attente .intro{margin:14px 0 18px}
+.attente .date{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(217,180,74,.16);color:var(--or2);font-weight:700;font-size:15px}
+.attente ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;color:#dde3d8}.attente li::before{content:"✓";color:var(--or2);font-weight:800;margin-right:10px}
+#form-attente{display:grid;gap:14px}
+#form-attente label{display:grid;gap:6px;font-weight:600;font-size:15px}
+#form-attente input,#form-attente select,#form-attente textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:rgba(4,28,19,.7);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px}
+#form-attente textarea{min-height:84px;resize:vertical}
+#form-attente input:focus,#form-attente select:focus,#form-attente textarea:focus{outline:3px solid var(--or2);outline-offset:1px;border-color:var(--or)}
+#form-attente .ligne2{display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,.55fr);gap:12px}
+#form-attente .choix{display:flex;gap:10px;flex-wrap:wrap}#form-attente .choix label{display:flex;align-items:center;gap:8px;font-weight:500;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+#form-attente .choix input{width:auto;min-height:0;accent-color:#d9b44a}
+#form-attente button{justify-self:stretch;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700}
+#form-attente .petit{font-size:13px;color:var(--mute);margin:0}
+#attente-ok{display:none;padding:16px 18px;border-radius:16px;background:rgba(31,164,99,.16);border:1px solid rgba(31,164,99,.5);color:#cfeedd}
+@media(max-width:860px){.attente{grid-template-columns:minmax(0,1fr);padding:24px}}
+@media(max-width:520px){#form-attente .ligne2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.offres{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="offres"><div class="w">
@@ -111,6 +135,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   <p class="intro">Commence simplement avec Premiers pas, puis laisse un agent travailler à tes côtés avec Vainqueur IA Pro. Tu restes toujours aux commandes.</p>
   <div class="offres" id="cartes"></div>
 </div></section>
+
+<section class="sec" id="attente" style="padding-top:0"><div class="w"><div class="attente">
+  <div>
+    <span class="date">🚀 Disponible dès le 1er janvier 2027</span>
+    <h2 style="margin-top:16px">Réserve ta place pour Vainqueur IA Pro</h2>
+    <p class="intro">Inscris-toi sur la liste d'attente : les premiers inscrits seront les premiers servis et recevront leur accès dès l'ouverture.</p>
+    <ul><li>Inscription gratuite sur la liste, sans engagement</li><li>Tu es prévenu sur WhatsApp dès l'ouverture</li><li>Accès à l'agent : 25 000 FCFA à l'inscription</li></ul>
+  </div>
+  <form id="form-attente" novalidate>
+    <label>Prénom et nom<input id="fa-nom" autocomplete="name" required placeholder="Ex. Awa Koné"></label>
+    <div class="ligne2">
+      <label>Pays<select id="fa-pays"><option value="+225">Côte d'Ivoire (+225)</option><option value="+243">RD Congo (+243)</option><option value="+242">Congo (+242)</option><option value="+229">Bénin (+229)</option><option value="autre">Autre pays</option></select></label>
+      <label>Numéro WhatsApp<input id="fa-tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="07 00 00 00 00"></label>
+    </div>
+    <label>Ville<input id="fa-ville" autocomplete="address-level2" placeholder="Ex. Abidjan"></label>
+    <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Es-tu déjà partenaire du Réseau Vainqueur ?</div>
+      <div class="choix"><label><input type="radio" name="fa-part" value="Oui"> Oui</label><label><input type="radio" name="fa-part" value="Non"> Non</label></div></div>
+    <label>Ce que tu attends le plus de l'agent <span style="font-weight:400;color:var(--mute)">(facultatif)</span><textarea id="fa-attente" placeholder="Ex. répondre à mes clients, publier chaque jour…"></textarea></label>
+    <button type="submit" class="btn or">Je m'inscris sur la liste d'attente</button>
+    <p class="petit" id="fa-err" role="alert" style="color:#ffb4b4"></p>
+    <p class="petit">En validant, WhatsApp s'ouvre avec ton inscription déjà écrite : il te suffit d'appuyer sur Envoyer.</p>
+    <div id="attente-ok" role="status">✅ Merci ! Envoie le message qui s'est ouvert dans WhatsApp pour confirmer ta place. Si WhatsApp ne s'est pas ouvert, <a id="fa-lien" href="#" style="color:#f0d27a">touche ici</a>.</div>
+  </form>
+</div></div></section>
 
 <style>
 .pro-sec{background:linear-gradient(180deg,var(--bg),var(--bg2));border-top:1px solid var(--line)}
@@ -189,19 +237,20 @@ const offres = [
     'Scripts et vidéos verticales créés directement sur ton téléphone',
     'Calcul des CC et grille de prix de ton marché',
     'Pensé pour tous, même si tu n\'es pas à l\'aise avec l\'informatique'],
-    bouton: 'Recevoir mon accès', texte: 'Bonjour, je souhaite recevoir mon accès à Vainqueur IA — Premiers pas.' },
-  { cls: 'pro', badge: 'Agent autonome · accès anticipé', titre: 'Vainqueur IA Pro', pour: 'Ton agent qui vend et publie avec toi', points: [
+    bouton: 'Recevoir mon accès', texte: 'Bonjour, je souhaite recevoir mon accès à Vainqueur IA — Premiers pas.', prix: '5 000', unite: 'FCFA', note: 'par mois' },
+  { cls: 'pro', badge: 'Agent autonome · disponible dès le 1er janvier 2027', titre: 'Vainqueur IA Pro', pour: 'Ton agent qui vend et publie avec toi', points: [
     'Prospecte et répond à tes contacts sur WhatsApp, même quand tu es occupé',
     'Prépare et programme tes publications Facebook, Instagram et TikTok',
     'Relance tes clients au bon moment et note chaque échange',
     'T\'envoie chaque jour ton point : contacts, ventes, rythme à tenir',
     'Rien ne part sans ta validation'],
-    bouton: 'Réserver mon accès anticipé', texte: 'Bonjour, je souhaite réserver mon accès anticipé à Vainqueur IA Pro.' }
+    bouton: 'Rejoindre la liste d\'attente', lien: '#attente', prix: '25 000', unite: 'FCFA', note: 'à l\'inscription' }
 ];
 document.getElementById('cartes').innerHTML = offres.map(o => `<article class="offre ${o.cls}">
   <span class="badge">${o.badge}</span><h3>${o.titre}</h3><div class="pour">${o.pour}</div>
   <ul>${o.points.map(p => `<li>${coche}<span>${p}</span></li>`).join('')}</ul>
-  <a class="btn ${o.cls ? 'or' : 'ligne'}" href="${msg(o.texte)}">${o.bouton}</a></article>`).join('');
+  <div class="bas-carte"><a class="btn ${o.cls ? 'or' : 'ligne'}" href="${o.lien || msg(o.texte)}">${o.bouton}</a>
+  <div class="prix"><b>${o.prix}<small>${o.unite}</small></b><span>${o.note}</span></div></div></article>`).join('');
 
 const journee = [
   ['7 h', 'Tes publications sont prêtes', 'Un post, une affiche et un statut du jour, à valider d\'un geste.'],
@@ -219,16 +268,35 @@ const etapes = [
 document.getElementById('liste-etapes').innerHTML = etapes.map((e, i) => `<div class="etape"><div class="n">${i + 1}</div><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('');
 
 const faq = [
-  ['Combien ça coûte ?', 'Écris-nous sur WhatsApp : nous te présentons la formule adaptée à ton activité et la façon de régler.'],
+  ['Combien ça coûte ?', 'Premiers pas : 5 000 FCFA par mois. Vainqueur IA Pro : 25 000 FCFA à l\'inscription. Écris-nous sur WhatsApp pour savoir comment régler.'],
   ['Faut-il être à l\'aise avec l\'informatique ?', 'Non. Premiers pas a été conçu pour être simple : de gros boutons, des textes clairs, et tu peux même dicter ta demande.'],
   ['Dans quels pays puis-je l\'utiliser ?', 'En Côte d\'Ivoire, en RD Congo (Kinshasa) et au Congo (Pointe-Noire), avec d\'autres pays d\'Afrique francophone à venir.'],
-  ['Quand Vainqueur IA Pro sera-t-il disponible ?', 'L\'agent est en préparation. Réserve ton accès anticipé sur WhatsApp pour faire partie des premiers.'],
+  ['Quand Vainqueur IA Pro sera-t-il disponible ?', 'À partir du 1er janvier 2027. Inscris-toi dès maintenant sur la liste d\'attente pour faire partie des premiers servis.'],
   ['Mes données sont-elles protégées ?', 'Ton accès est personnel et lié à ton téléphone. Nous ne demandons jamais ton mot de passe WhatsApp ni l\'accès à tes contacts.'],
   ['Vais-je gagner de l\'argent grâce à Vainqueur IA ?', 'Vainqueur IA est un outil qui t\'aide à mieux travailler. Tes résultats dépendent de ton travail : nous ne promettons aucun revenu.']
 ];
 document.getElementById('faq').innerHTML = faq.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 for (const a of document.querySelectorAll('a.js-wa')) a.href = msg('Bonjour, je souhaite en savoir plus sur Vainqueur IA.');
+
+const fa = document.getElementById('form-attente');
+fa.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const nom = v('fa-nom'), tel = v('fa-tel'), pays = v('fa-pays'), ville = v('fa-ville'), attente = v('fa-attente');
+  const part = (fa.querySelector('input[name="fa-part"]:checked') || {}).value || 'Non précisé';
+  const err = document.getElementById('fa-err');
+  if (nom.length < 2) { err.textContent = 'Indique ton prénom et ton nom.'; document.getElementById('fa-nom').focus(); return; }
+  if (tel.replace(/\D/g, '').length < 8) { err.textContent = 'Indique un numéro WhatsApp valide.'; document.getElementById('fa-tel').focus(); return; }
+  err.textContent = '';
+  const texte = 'Bonjour, je souhaite m\'inscrire sur la liste d\'attente de Vainqueur IA Pro (ouverture le 1er janvier 2027).\n\n'
+    + '👤 Nom : ' + nom + '\n📱 WhatsApp : ' + (pays === 'autre' ? '' : pays + ' ') + tel + '\n📍 Ville : ' + (ville || 'Non précisée')
+    + '\n🤝 Partenaire du Réseau Vainqueur : ' + part + (attente ? '\n🎯 Mes attentes : ' + attente : '');
+  const lien = msg(texte);
+  document.getElementById('fa-lien').href = lien;
+  document.getElementById('attente-ok').style.display = 'block';
+  window.open(lien, '_blank', 'noopener');
+});
 }
 </script>
 <style>
