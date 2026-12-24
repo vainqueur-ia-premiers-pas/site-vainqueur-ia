@@ -231,5 +231,38 @@ document.getElementById('faq').innerHTML = faq.map(f => `<details><summary>${f[0
 for (const a of document.querySelectorAll('a.js-wa')) a.href = msg('Bonjour, je souhaite en savoir plus sur Vainqueur IA.');
 }
 </script>
+<style>
+html.via-fete-on .nav .in{position:relative;border-color:rgba(217,180,74,.6);background:linear-gradient(90deg,rgba(4,28,19,.85),rgba(122,20,32,.85) 50%,rgba(4,28,19,.85))}
+html.via-fete-on .nav .in::after{content:"";position:absolute;left:18px;right:18px;bottom:-8px;height:9px;background:radial-gradient(circle at 7px 3px,#f0d27a 0 3.5px,transparent 4.5px) 0 0/28px 9px,radial-gradient(circle at 21px 3px,#e0394b 0 3.5px,transparent 4.5px) 0 0/28px 9px;pointer-events:none}
+#via-fete{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:10px 18px 10px 12px;border-radius:999px;background:linear-gradient(135deg,#7A1420,#B3263A);border:1.5px solid var(--or2,#f0d27a);box-shadow:0 8px 26px rgba(122,20,32,.45);color:#fff;font-size:15px;line-height:1.35}
+#via-fete .fe{font-size:26px;line-height:1}#via-fete b{color:#FFE9A8}
+#via-neige{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+#via-neige i{position:absolute;top:-24px;color:#fff;font-style:normal;opacity:.85;text-shadow:0 0 6px rgba(255,255,255,.5);animation:via-chute linear infinite}
+#via-neige i.or{color:#f0d27a;text-shadow:0 0 6px rgba(240,210,122,.6)}
+@keyframes via-chute{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#via-neige{display:none}}
+</style>
+<script>
+(function(){
+  // Thème de Noël et de fin d'année : du 1er décembre au 14 janvier inclus. Disparaît tout seul le 15 janvier.
+  var d = new Date(), m = d.getMonth(), j = d.getDate();
+  if (!(m === 11 || (m === 0 && j < 15))) return;
+  var annee = m === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  var noel = m === 11 && j <= 26;
+  document.documentElement.classList.add('via-fete-on');
+  var e = document.createElement('div'); e.id = 'via-fete'; e.setAttribute('role','note');
+  e.innerHTML = '<span class="fe">' + (noel ? '🎄' : '🎆') + '</span><span>' + (noel
+    ? '<b>Joyeux Noël !</b> Et bonne fin d\'année ' + (annee - 1) + ' à toi et à toute la famille Vainqueur.'
+    : '<b>Bonne et heureuse année ' + annee + ' !</b> Élever les valeurs, bâtir l\'avenir.') + '</span>';
+  var h = document.querySelector('.hero h1');
+  if (h) h.parentNode.insertBefore(e, h);
+  var n = document.createElement('div'); n.id = 'via-neige'; n.setAttribute('aria-hidden','true');
+  var s = '', car = ['❄','❅','✦','❆','✧'];
+  for (var i = 0; i < 24; i++) {
+    s += '<i class="' + (i % 3 === 0 ? 'or' : '') + '" style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + (10 + Math.random() * 14).toFixed(0) + 'px;animation-duration:' + (10 + Math.random() * 10).toFixed(1) + 's;animation-delay:-' + (Math.random() * 20).toFixed(1) + 's">' + car[i % car.length] + '</i>';
+  }
+  n.innerHTML = s; document.body.appendChild(n);
+})();
+</script>
 </body>
 </html>
