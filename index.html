@@ -152,11 +152,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <label>Ville<input id="fa-ville" autocomplete="address-level2" placeholder="Ex. Abidjan"></label>
     <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Es-tu déjà partenaire du Réseau Vainqueur ?</div>
       <div class="choix"><label><input type="radio" name="fa-part" value="Oui"> Oui</label><label><input type="radio" name="fa-part" value="Non"> Non</label></div></div>
+    <label>Numéro FBO <span style="font-weight:400;color:var(--mute)">(si tu es déjà partenaire)</span><input id="fa-fbo" inputmode="numeric" autocomplete="off" placeholder="Ex. 225000123456"></label>
     <label>Ce que tu attends le plus de l'agent <span style="font-weight:400;color:var(--mute)">(facultatif)</span><textarea id="fa-attente" placeholder="Ex. répondre à mes clients, publier chaque jour…"></textarea></label>
     <button type="submit" class="btn or">Je m'inscris sur la liste d'attente</button>
     <p class="petit" id="fa-err" role="alert" style="color:#ffb4b4"></p>
-    <p class="petit">En validant, WhatsApp s'ouvre avec ton inscription déjà écrite : il te suffit d'appuyer sur Envoyer.</p>
-    <div id="attente-ok" role="status">✅ Merci ! Envoie le message qui s'est ouvert dans WhatsApp pour confirmer ta place. Si WhatsApp ne s'est pas ouvert, <a id="fa-lien" href="#" style="color:#f0d27a">touche ici</a>.</div>
+    <p class="petit">Tes informations servent uniquement à te prévenir de l'ouverture de Vainqueur IA Pro.</p>
+    <div id="attente-ok" role="status">✅ <b>Merci, ton inscription est enregistrée !</b> Tu fais partie de la liste d'attente : nous te contacterons sur WhatsApp dès l'ouverture, le 1er janvier 2027.</div>
   </form>
 </div></div></section>
 
@@ -280,22 +281,28 @@ document.getElementById('faq').innerHTML = faq.map(f => `<details><summary>${f[0
 for (const a of document.querySelectorAll('a.js-wa')) a.href = msg('Bonjour, je souhaite en savoir plus sur Vainqueur IA.');
 
 const fa = document.getElementById('form-attente');
-fa.addEventListener('submit', e => {
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSek_m9-f9dI4Iavf3qu4KVpz6LB3HpAkqVD8zClWx9DEJEPrw/formResponse';
+fa.addEventListener('submit', async e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
-  const nom = v('fa-nom'), tel = v('fa-tel'), pays = v('fa-pays'), ville = v('fa-ville'), attente = v('fa-attente');
+  const nom = v('fa-nom'), tel = v('fa-tel'), pays = v('fa-pays'), ville = v('fa-ville'), fbo = v('fa-fbo'), attente = v('fa-attente');
   const part = (fa.querySelector('input[name="fa-part"]:checked') || {}).value || 'Non précisé';
-  const err = document.getElementById('fa-err');
+  const err = document.getElementById('fa-err'), bt = fa.querySelector('button[type=submit]');
   if (nom.length < 2) { err.textContent = 'Indique ton prénom et ton nom.'; document.getElementById('fa-nom').focus(); return; }
   if (tel.replace(/\D/g, '').length < 8) { err.textContent = 'Indique un numéro WhatsApp valide.'; document.getElementById('fa-tel').focus(); return; }
-  err.textContent = '';
-  const texte = 'Bonjour, je souhaite m\'inscrire sur la liste d\'attente de Vainqueur IA Pro (ouverture le 1er janvier 2027).\n\n'
-    + '👤 Nom : ' + nom + '\n📱 WhatsApp : ' + (pays === 'autre' ? '' : pays + ' ') + tel + '\n📍 Ville : ' + (ville || 'Non précisée')
-    + '\n🤝 Partenaire du Réseau Vainqueur : ' + part + (attente ? '\n🎯 Mes attentes : ' + attente : '');
-  const lien = msg(texte);
-  document.getElementById('fa-lien').href = lien;
-  document.getElementById('attente-ok').style.display = 'block';
-  window.open(lien, '_blank', 'noopener');
+  err.textContent = ''; bt.disabled = true; bt.textContent = 'Inscription en cours…';
+  const paysNom = document.getElementById('fa-pays').selectedOptions[0].text;
+  const d = new URLSearchParams({ 'entry.388681436': nom, 'entry.148619072': paysNom, 'entry.1175715581': (pays === 'autre' ? '' : pays + ' ') + tel,
+    'entry.145042881': ville, 'entry.359035985': part, 'entry.1785663595': fbo, 'entry.615447871': attente });
+  try {
+    await fetch(FORM, { method: 'POST', mode: 'no-cors', body: d });
+    fa.querySelectorAll('input,select,textarea,button').forEach(x => x.disabled = true);
+    bt.textContent = 'Inscription enregistrée ✓';
+    document.getElementById('attente-ok').style.display = 'block';
+  } catch (x) {
+    bt.disabled = false; bt.textContent = 'Je m\'inscris sur la liste d\'attente';
+    err.textContent = 'La connexion a échoué. Vérifie ta connexion internet et réessaie.';
+  }
 });
 }
 </script>
